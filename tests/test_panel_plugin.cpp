@@ -89,7 +89,7 @@ int main(int argc, char **argv)
     }
     delete object;
     QQmlComponent pointer(&engine);
-    pointer.setData("import QtQuick\nimport DevIslandFeaturesV0350 1.0\nPointerPresence {}",QUrl("file:///pointer-smoke.qml"));
+    pointer.setData("import QtQuick\nimport DevIslandFeaturesV100 1.0\nPointerPresence {}",QUrl("file:///pointer-smoke.qml"));
     auto *presence=pointer.create();if(!presence){qWarning()<<pointer.errors();return 1;}delete presence;
 #ifdef ISLAND_SECOND_PANEL_DIR
     delete previousObject;

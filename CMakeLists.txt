@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.24)
-project(dev-island VERSION 0.35.0 LANGUAGES C CXX)
+project(dev-island VERSION 1.0.0 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -148,7 +148,7 @@ target_link_libraries(dev-island PRIVATE Qt6::Core Qt6::Gui Qt6::Qml
     Qt6::Quick Qt6::QuickControls2 Qt6::DBus)
 set(ISLAND_PANEL_ID com.tigran.devisland)
 set(ISLAND_PANEL_PACKAGE "${CMAKE_CURRENT_BINARY_DIR}/panel-package")
-set(ISLAND_FULL_PANEL_ID com.tigran.devisland.fullpanel.v0350)
+set(ISLAND_FULL_PANEL_ID com.tigran.devisland.fullpanel.v100)
 set(ISLAND_FULL_PANEL_PACKAGE "${CMAKE_CURRENT_BINARY_DIR}/full-panel-package")
 file(COPY panel/package/ DESTINATION "${ISLAND_PANEL_PACKAGE}")
 file(COPY panel/full/package/ DESTINATION "${ISLAND_FULL_PANEL_PACKAGE}")
@@ -176,7 +176,7 @@ target_include_directories(devislandfullpanelplugin PRIVATE src panel/plugin)
 target_link_libraries(devislandfullpanelplugin PRIVATE Qt6::Core Qt6::Gui Qt6::Qml)
 add_dependencies(devislandfullpanelplugin island-panel-packages)
 set_target_properties(devislandfullpanelplugin PROPERTIES
-    OUTPUT_NAME devislandfullpanelv0350plugin
+    OUTPUT_NAME devislandfullpanelv100plugin
     LIBRARY_OUTPUT_DIRECTORY "${ISLAND_FULL_PANEL_PACKAGE}/contents/ui/backend")
 install(DIRECTORY "${ISLAND_FULL_PANEL_PACKAGE}/" DESTINATION
     "${CMAKE_INSTALL_DATADIR}/plasma/plasmoids/${ISLAND_FULL_PANEL_ID}" PATTERN "*.so" EXCLUDE)

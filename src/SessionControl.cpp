@@ -22,7 +22,7 @@
 #include <QtConcurrent/QtConcurrentRun>
 
 namespace {
-constexpr auto version = "0.35.0";
+constexpr auto version = "1.0.0";
 bool saveFile(const QString &path, const QByteArray &data) {
     QSaveFile file(path);
     return file.open(QIODevice::WriteOnly) && file.write(data) == data.size() && file.commit();
@@ -153,7 +153,7 @@ bool inspect(const SessionOptions &options, QVariantList &panels, QString &error
         ids.insert(id);
         bool hasIsland = false;
         for (const auto &widget : panel["widgets"].toArray())
-            if (QRegularExpression("^com\\.tigran\\.devisland\\.fullpanel(?:\\.v(?:032|033|040|050|051|060|070|080|090|0100|0110|0120|0130|0140|0150|0151|0160|0161|0162|0163|0170|0180|0190|0200|0210|0220|0230|0240|0250|0260|0270|0271|0280|0281|0282|0283|0284|0285|0290|0291|0292|0293|0294|0295|0296|0297|0298|0299|02910|0300|0301|0310|0311|0320|0321|0322|0330|0331|0350))?$")
+            if (QRegularExpression("^com\\.tigran\\.devisland\\.fullpanel(?:\\.v(?:032|033|040|050|051|060|070|080|090|0100|0110|0120|0130|0140|0150|0151|0160|0161|0162|0163|0170|0180|0190|0200|0210|0220|0230|0240|0250|0260|0270|0271|0280|0281|0282|0283|0284|0285|0290|0291|0292|0293|0294|0295|0296|0297|0298|0299|02910|0300|0301|0310|0311|0320|0321|0322|0330|0331|0340|0350|100))?$")
                 .match(widget.toObject()["type"].toString()).hasMatch()) hasIsland = true;
         panels.append(QVariantMap{{"id", id}, {"hasIsland", hasIsland},
             {"name", "Top panel " + QString::number(id) + " · screen " + QString::number(panel["screen"].toInt())

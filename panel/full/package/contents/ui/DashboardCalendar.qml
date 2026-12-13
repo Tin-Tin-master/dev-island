@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Controls.Basic as Controls
 import QtQuick.Layouts
-import DevIslandFeaturesV0350 1.0
+import DevIslandFeaturesV100 1.0
 
 ColumnLayout {
     id: calendar

@@ -63,7 +63,7 @@ private slots:
         SessionControl control(options); QVERIFY(!control.autostartEnabled());
         control.setAutostart(true); QVERIFY(control.busy()); wait(control); QVERIFY2(!control.hasError(), qPrintable(control.status()));
         QVERIFY(control.autostartEnabled()); const auto saved = read(options.autostartPath);
-        QVERIFY(saved.contains("--startup")); QVERIFY(!saved.contains("--reuse")); QVERIFY(saved.contains("--config")); QVERIFY(saved.contains("X-DevIsland-Version=0.35.0"));
+        QVERIFY(saved.contains("--startup")); QVERIFY(!saved.contains("--reuse")); QVERIFY(saved.contains("--config")); QVERIFY(saved.contains("X-DevIsland-Version=1.0.0"));
         SessionControl loaded(options); QVERIFY(loaded.autostartEnabled());
         loaded.setAutostart(false); wait(loaded); QVERIFY(!loaded.hasError()); QVERIFY(!loaded.autostartEnabled());
         QVERIFY(read(options.autostartPath).contains("Hidden=true"));
@@ -88,100 +88,100 @@ private slots:
         older.executable=QFileInfo(statePath).absolutePath()+"/old release";
         QVERIFY(QFile::copy(QStringLiteral(ISLAND_SESSION_RECORDER),older.executable));
         SessionControl old(older);old.setAutostart(true);wait(old);QVERIFY(!old.hasError());
-        auto bytes=read(options.autostartPath);bytes.replace("--startup","--reuse");bytes.replace("X-DevIsland-Version=0.35.0","X-DevIsland-Version=0.16.1");QVERIFY(write(options.autostartPath,bytes));
+        auto bytes=read(options.autostartPath);bytes.replace("--startup","--reuse");bytes.replace("X-DevIsland-Version=1.0.0","X-DevIsland-Version=0.16.1");QVERIFY(write(options.autostartPath,bytes));
         QString error;QVERIFY2(SessionControl::upgradeManagedStartup(options,error),qPrintable(error));
-        const auto upgraded=read(options.autostartPath);QVERIFY(upgraded.contains("X-DevIsland-Version=0.35.0"));QVERIFY(!upgraded.contains("old release"));
+        const auto upgraded=read(options.autostartPath);QVERIFY(upgraded.contains("X-DevIsland-Version=1.0.0"));QVERIFY(!upgraded.contains("old release"));
         auto *info=g_desktop_app_info_new_from_filename(QFile::encodeName(options.autostartPath).constData());QVERIFY(info);
         GError *failure=nullptr;const auto ok=g_app_info_launch(G_APP_INFO(info),nullptr,nullptr,&failure);if(failure)g_error_free(failure);g_object_unref(info);QVERIFY(ok);
         QTRY_VERIFY(calls().contains(QStringList{"--config",originalProfile,"--startup"}));
     }
     void upgradeRecognizesItsOwnStartupActionAndPreservesDisabledEntries() {
         SessionControl old(options);old.setAutostart(true);wait(old);QVERIFY(!old.hasError());
-        auto bytes=read(options.autostartPath);bytes.replace("X-DevIsland-Version=0.35.0","X-DevIsland-Version=0.16.1");
+        auto bytes=read(options.autostartPath);bytes.replace("X-DevIsland-Version=1.0.0","X-DevIsland-Version=0.16.1");
         QVERIFY(bytes.contains("--startup"));QVERIFY(write(options.autostartPath,bytes));
         QString error;QVERIFY2(SessionControl::upgradeManagedStartup(options,error),qPrintable(error));
-        const auto upgraded=read(options.autostartPath);QVERIFY(upgraded.contains("X-DevIsland-Version=0.35.0"));QVERIFY(upgraded.contains("--startup"));
+        const auto upgraded=read(options.autostartPath);QVERIFY(upgraded.contains("X-DevIsland-Version=1.0.0"));QVERIFY(upgraded.contains("--startup"));
         auto disabled=bytes;disabled.replace("Hidden=false","Hidden=true");QVERIFY(write(options.autostartPath,disabled));
         QVERIFY(SessionControl::upgradeManagedStartup(options,error));QCOMPARE(read(options.autostartPath),disabled);
     }
     void upgradeRecognizesPrevious0291ManagedStartup() {
         SessionControl previous(options);previous.setAutostart(true);wait(previous);QVERIFY(!previous.hasError());
-        auto bytes=read(options.autostartPath);bytes.replace("X-DevIsland-Version=0.35.0","X-DevIsland-Version=0.29.1");
+        auto bytes=read(options.autostartPath);bytes.replace("X-DevIsland-Version=1.0.0","X-DevIsland-Version=0.29.1");
         QVERIFY(bytes.contains("X-DevIsland-Version=0.29.1"));QVERIFY(bytes.contains("--startup"));QVERIFY(write(options.autostartPath,bytes));
         QString error;QVERIFY2(SessionControl::upgradeManagedStartup(options,error),qPrintable(error));
-        const auto upgraded=read(options.autostartPath);QVERIFY(upgraded.contains("X-DevIsland-Version=0.35.0"));QVERIFY(upgraded.contains("--startup"));
+        const auto upgraded=read(options.autostartPath);QVERIFY(upgraded.contains("X-DevIsland-Version=1.0.0"));QVERIFY(upgraded.contains("--startup"));
         auto disabled=bytes;disabled.replace("Hidden=false","Hidden=true");QVERIFY(write(options.autostartPath,disabled));
         QVERIFY(SessionControl::upgradeManagedStartup(options,error));QCOMPARE(read(options.autostartPath),disabled);
     }
     void upgradeRecognizesPrevious0292ManagedStartup() {
         SessionControl previous(options);previous.setAutostart(true);wait(previous);QVERIFY(!previous.hasError());
-        auto bytes=read(options.autostartPath);bytes.replace("X-DevIsland-Version=0.35.0","X-DevIsland-Version=0.29.2");
+        auto bytes=read(options.autostartPath);bytes.replace("X-DevIsland-Version=1.0.0","X-DevIsland-Version=0.29.2");
         QVERIFY(bytes.contains("X-DevIsland-Version=0.29.2"));QVERIFY(bytes.contains("--startup"));QVERIFY(write(options.autostartPath,bytes));
         QString error;QVERIFY2(SessionControl::upgradeManagedStartup(options,error),qPrintable(error));
-        const auto upgraded=read(options.autostartPath);QVERIFY(upgraded.contains("X-DevIsland-Version=0.35.0"));QVERIFY(upgraded.contains("--startup"));
+        const auto upgraded=read(options.autostartPath);QVERIFY(upgraded.contains("X-DevIsland-Version=1.0.0"));QVERIFY(upgraded.contains("--startup"));
         auto disabled=bytes;disabled.replace("Hidden=false","Hidden=true");QVERIFY(write(options.autostartPath,disabled));
         QVERIFY(SessionControl::upgradeManagedStartup(options,error));QCOMPARE(read(options.autostartPath),disabled);
     }
     void upgradeRecognizesPrevious0295ManagedStartup() {
         SessionControl previous(options);previous.setAutostart(true);wait(previous);QVERIFY(!previous.hasError());
-        auto bytes=read(options.autostartPath);bytes.replace("X-DevIsland-Version=0.35.0","X-DevIsland-Version=0.29.5");
+        auto bytes=read(options.autostartPath);bytes.replace("X-DevIsland-Version=1.0.0","X-DevIsland-Version=0.29.5");
         QVERIFY(bytes.contains("X-DevIsland-Version=0.29.5"));QVERIFY(bytes.contains("--startup"));QVERIFY(write(options.autostartPath,bytes));
         QString error;QVERIFY2(SessionControl::upgradeManagedStartup(options,error),qPrintable(error));
-        const auto upgraded=read(options.autostartPath);QVERIFY(upgraded.contains("X-DevIsland-Version=0.35.0"));QVERIFY(upgraded.contains("--startup"));
+        const auto upgraded=read(options.autostartPath);QVERIFY(upgraded.contains("X-DevIsland-Version=1.0.0"));QVERIFY(upgraded.contains("--startup"));
         auto disabled=bytes;disabled.replace("Hidden=false","Hidden=true");QVERIFY(write(options.autostartPath,disabled));
         QVERIFY(SessionControl::upgradeManagedStartup(options,error));QCOMPARE(read(options.autostartPath),disabled);
     }
     void upgradeRecognizesPrevious0296ManagedStartup() {
         SessionControl previous(options);previous.setAutostart(true);wait(previous);QVERIFY(!previous.hasError());
-        auto bytes=read(options.autostartPath);bytes.replace("X-DevIsland-Version=0.35.0","X-DevIsland-Version=0.29.6");
+        auto bytes=read(options.autostartPath);bytes.replace("X-DevIsland-Version=1.0.0","X-DevIsland-Version=0.29.6");
         QVERIFY(bytes.contains("X-DevIsland-Version=0.29.6"));QVERIFY(bytes.contains("--startup"));QVERIFY(write(options.autostartPath,bytes));
         QString error;QVERIFY2(SessionControl::upgradeManagedStartup(options,error),qPrintable(error));
-        const auto upgraded=read(options.autostartPath);QVERIFY(upgraded.contains("X-DevIsland-Version=0.35.0"));QVERIFY(upgraded.contains("--startup"));
+        const auto upgraded=read(options.autostartPath);QVERIFY(upgraded.contains("X-DevIsland-Version=1.0.0"));QVERIFY(upgraded.contains("--startup"));
         auto disabled=bytes;disabled.replace("Hidden=false","Hidden=true");QVERIFY(write(options.autostartPath,disabled));
         QVERIFY(SessionControl::upgradeManagedStartup(options,error));QCOMPARE(read(options.autostartPath),disabled);
     }
     void upgradeRecognizesPrevious0297ManagedStartup() {
         SessionControl previous(options);previous.setAutostart(true);wait(previous);QVERIFY(!previous.hasError());
-        auto bytes=read(options.autostartPath);bytes.replace("X-DevIsland-Version=0.35.0","X-DevIsland-Version=0.29.7");
+        auto bytes=read(options.autostartPath);bytes.replace("X-DevIsland-Version=1.0.0","X-DevIsland-Version=0.29.7");
         QVERIFY(bytes.contains("X-DevIsland-Version=0.29.7"));QVERIFY(bytes.contains("--startup"));QVERIFY(write(options.autostartPath,bytes));
         QString error;QVERIFY2(SessionControl::upgradeManagedStartup(options,error),qPrintable(error));
-        const auto upgraded=read(options.autostartPath);QVERIFY(upgraded.contains("X-DevIsland-Version=0.35.0"));QVERIFY(upgraded.contains("--startup"));
+        const auto upgraded=read(options.autostartPath);QVERIFY(upgraded.contains("X-DevIsland-Version=1.0.0"));QVERIFY(upgraded.contains("--startup"));
         auto disabled=bytes;disabled.replace("Hidden=false","Hidden=true");QVERIFY(write(options.autostartPath,disabled));
         QVERIFY(SessionControl::upgradeManagedStartup(options,error));QCOMPARE(read(options.autostartPath),disabled);
     }
     void upgradeRecognizesPrevious0298ManagedStartup() {
         SessionControl previous(options);previous.setAutostart(true);wait(previous);QVERIFY(!previous.hasError());
-        auto bytes=read(options.autostartPath);bytes.replace("X-DevIsland-Version=0.35.0","X-DevIsland-Version=0.29.8");
+        auto bytes=read(options.autostartPath);bytes.replace("X-DevIsland-Version=1.0.0","X-DevIsland-Version=0.29.8");
         QVERIFY(bytes.contains("X-DevIsland-Version=0.29.8"));QVERIFY(bytes.contains("--startup"));QVERIFY(write(options.autostartPath,bytes));
         QString error;QVERIFY2(SessionControl::upgradeManagedStartup(options,error),qPrintable(error));
-        const auto upgraded=read(options.autostartPath);QVERIFY(upgraded.contains("X-DevIsland-Version=0.35.0"));QVERIFY(upgraded.contains("--startup"));
+        const auto upgraded=read(options.autostartPath);QVERIFY(upgraded.contains("X-DevIsland-Version=1.0.0"));QVERIFY(upgraded.contains("--startup"));
         auto disabled=bytes;disabled.replace("Hidden=false","Hidden=true");QVERIFY(write(options.autostartPath,disabled));
         QVERIFY(SessionControl::upgradeManagedStartup(options,error));QCOMPARE(read(options.autostartPath),disabled);
     }
     void upgradeRecognizesPrevious0299ManagedStartup() {
         SessionControl previous(options);previous.setAutostart(true);wait(previous);QVERIFY(!previous.hasError());
-        auto bytes=read(options.autostartPath);bytes.replace("X-DevIsland-Version=0.35.0","X-DevIsland-Version=0.29.9");
+        auto bytes=read(options.autostartPath);bytes.replace("X-DevIsland-Version=1.0.0","X-DevIsland-Version=0.29.9");
         QVERIFY(bytes.contains("X-DevIsland-Version=0.29.9"));QVERIFY(bytes.contains("--startup"));QVERIFY(write(options.autostartPath,bytes));
         QString error;QVERIFY2(SessionControl::upgradeManagedStartup(options,error),qPrintable(error));
-        const auto upgraded=read(options.autostartPath);QVERIFY(upgraded.contains("X-DevIsland-Version=0.35.0"));QVERIFY(upgraded.contains("--startup"));
+        const auto upgraded=read(options.autostartPath);QVERIFY(upgraded.contains("X-DevIsland-Version=1.0.0"));QVERIFY(upgraded.contains("--startup"));
         auto disabled=bytes;disabled.replace("Hidden=false","Hidden=true");QVERIFY(write(options.autostartPath,disabled));
         QVERIFY(SessionControl::upgradeManagedStartup(options,error));QCOMPARE(read(options.autostartPath),disabled);
     }
     void upgradeRecognizesPrevious02910ManagedStartup() {
         SessionControl previous(options);previous.setAutostart(true);wait(previous);QVERIFY(!previous.hasError());
-        auto bytes=read(options.autostartPath);bytes.replace("X-DevIsland-Version=0.35.0","X-DevIsland-Version=0.29.10");
+        auto bytes=read(options.autostartPath);bytes.replace("X-DevIsland-Version=1.0.0","X-DevIsland-Version=0.29.10");
         QVERIFY(bytes.contains("X-DevIsland-Version=0.29.10"));QVERIFY(bytes.contains("--startup"));QVERIFY(write(options.autostartPath,bytes));
         QString error;QVERIFY2(SessionControl::upgradeManagedStartup(options,error),qPrintable(error));
-        const auto upgraded=read(options.autostartPath);QVERIFY(upgraded.contains("X-DevIsland-Version=0.35.0"));QVERIFY(upgraded.contains("--startup"));
+        const auto upgraded=read(options.autostartPath);QVERIFY(upgraded.contains("X-DevIsland-Version=1.0.0"));QVERIFY(upgraded.contains("--startup"));
         auto disabled=bytes;disabled.replace("Hidden=false","Hidden=true");QVERIFY(write(options.autostartPath,disabled));
         QVERIFY(SessionControl::upgradeManagedStartup(options,error));QCOMPARE(read(options.autostartPath),disabled);
     }
     void upgradeRecognizesPrevious0300ManagedStartup() {
         SessionControl previous(options);previous.setAutostart(true);wait(previous);QVERIFY(!previous.hasError());
-        auto bytes=read(options.autostartPath);bytes.replace("X-DevIsland-Version=0.35.0","X-DevIsland-Version=0.30.0");
+        auto bytes=read(options.autostartPath);bytes.replace("X-DevIsland-Version=1.0.0","X-DevIsland-Version=0.30.0");
         QVERIFY(bytes.contains("X-DevIsland-Version=0.30.0"));QVERIFY(bytes.contains("--startup"));QVERIFY(write(options.autostartPath,bytes));
         QString error;QVERIFY2(SessionControl::upgradeManagedStartup(options,error),qPrintable(error));
-        const auto upgraded=read(options.autostartPath);QVERIFY(upgraded.contains("X-DevIsland-Version=0.35.0"));QVERIFY(upgraded.contains("--startup"));
+        const auto upgraded=read(options.autostartPath);QVERIFY(upgraded.contains("X-DevIsland-Version=1.0.0"));QVERIFY(upgraded.contains("--startup"));
         auto disabled=bytes;disabled.replace("Hidden=false","Hidden=true");QVERIFY(write(options.autostartPath,disabled));
         QVERIFY(SessionControl::upgradeManagedStartup(options,error));QCOMPARE(read(options.autostartPath),disabled);
     }
@@ -240,7 +240,7 @@ private slots:
         options.panelContext=true;setState("failShow",true);SessionControl control(options);
         ModeState mode(options.modePath);QVERIFY(mode.select("panel",49));const auto revision=mode.revision();
         // A stale positive acknowledgement cannot satisfy a fresh request.
-        QVERIFY(write(options.configPath+".show-ack.json",QJsonDocument(QJsonObject{{"nonce",QUuid::createUuid().toString(QUuid::WithoutBraces)},{"version","0.35.0"}}).toJson()));
+        QVERIFY(write(options.configPath+".show-ack.json",QJsonDocument(QJsonObject{{"nonce",QUuid::createUuid().toString(QUuid::WithoutBraces)},{"version","1.0.0"}}).toJson()));
         control.closePresentation();wait(control);QVERIFY(control.hasError());
         QVERIFY(mode.reload());QCOMPARE(mode.revision(),revision);QCOMPARE(mode.panelId(),49);
     }
@@ -303,7 +303,7 @@ private slots:
         ModeState mode(options.modePath);QVERIFY(mode.select("floating"));SessionControl control(options);QSignalSpy dismissed(&control,&SessionControl::dismissRequested);
         control.closePresentation();wait(control);QVERIFY(control.hasError());QCOMPARE(dismissed.size(),0);QVERIFY(mode.reload());QCOMPARE(mode.mode(),QString("floating"));
         auto nativeOptions=options;nativeOptions.panelContext=true;SessionControl native(nativeOptions);native.setPanelReady(61,true);
-        const auto panel=[](int id,QString type="com.tigran.devisland.fullpanel.v0350"){return QJsonObject{{"id",id},{"type","org.kde.panel"},{"location","top"},{"screen",0},{"widgets",QJsonArray{QJsonObject{{"type",type}}}}};};
+        const auto panel=[](int id,QString type="com.tigran.devisland.fullpanel.v100"){return QJsonObject{{"id",id},{"type","org.kde.panel"},{"location","top"},{"screen",0},{"widgets",QJsonArray{QJsonObject{{"type",type}}}}};};
         setState("panels",QJsonArray{panel(61,"com.tigran.devisland.fullpanel.v0240")});control.closePresentation();wait(control);QVERIFY(!control.hasError());QVERIFY(mode.reload());QCOMPARE(mode.panelId(),61);
         QVERIFY(mode.select("floating"));setState("panels",QJsonArray{panel(61,"com.tigran.devisland.fullpanel.v0290")});control.closePresentation();wait(control);QVERIFY(!control.hasError());QVERIFY(mode.reload());QCOMPARE(mode.panelId(),61);
         QVERIFY(mode.select("floating"));setState("panels",QJsonArray{panel(61,"com.tigran.devisland.fullpanel.v0291")});control.closePresentation();wait(control);QVERIFY(!control.hasError());QVERIFY(mode.reload());QCOMPARE(mode.panelId(),61);
@@ -311,7 +311,7 @@ private slots:
         QVERIFY(mode.select("floating"));setState("panels",QJsonArray{panel(61,"com.tigran.devisland.fullpanel.v0295")});control.closePresentation();wait(control);QVERIFY(!control.hasError());QVERIFY(mode.reload());QCOMPARE(mode.panelId(),61);
         QVERIFY(mode.select("floating"));setState("panels",QJsonArray{panel(49),panel(61)});control.closePresentation();wait(control);QVERIFY(!control.hasError());QVERIFY(mode.reload());QCOMPARE(mode.panelId(),61);
         QVERIFY(mode.select("floating"));QVERIFY(QFile::remove(options.modePath+".last-panel.json"));control.closePresentation();wait(control);QVERIFY(control.hasError());QVERIFY(mode.reload());QCOMPARE(mode.mode(),QString("floating"));
-        for (const auto &release : {"0322", "0330", "0331"}) {
+        for (const auto &release : {"0322", "0330", "0331", "0340", "0350"}) {
             QVERIFY(mode.select("floating"));
             setState("panels", QJsonArray{panel(61, QString("com.tigran.devisland.fullpanel.v") + release)});
             control.closePresentation(); wait(control);
@@ -355,7 +355,7 @@ private slots:
         QVERIFY(primary.waitForStarted(5000));
         QTRY_VERIFY_WITH_TIMEOUT(QFileInfo::exists(options.configPath+".show-ack.json"),5000);
         const auto ack=QJsonDocument::fromJson(read(options.configPath+".show-ack.json")).object();
-        QCOMPARE(ack.value("nonce").toString(),nonce);QCOMPARE(ack.value("version").toString(),QString("0.35.0"));
+        QCOMPARE(ack.value("nonce").toString(),nonce);QCOMPARE(ack.value("version").toString(),QString("1.0.0"));
         QCOMPARE(primary.state(),QProcess::Running);
         QProcess stop;stop.start(QStringLiteral(ISLAND_APP_BINARY),{"--config",options.configPath,"--stop-floating"});
         QVERIFY(stop.waitForFinished(7000));QCOMPARE(stop.exitCode(),0);QVERIFY(primary.waitForFinished(5000));

@@ -45,7 +45,7 @@ if ! nix_bin=$(find_nix); then
     nix_bin=$(find_nix) || fail "Open a new terminal and run this script again to use the new Nix installation."
 fi
 
-release='https://github.com/Tin-Tin-master/dev-island/releases/download/v0.35.0/dev-island-0.35.0-install.tar.gz'
+release='https://github.com/Tin-Tin-master/dev-island/releases/download/v1.0.0/dev-island-1.0.0-install.tar.gz'
 data_dir=${XDG_DATA_HOME:-"$HOME/.local/share"}
 install_dir="$data_dir/dev-island-linux"
 applications="$data_dir/applications"

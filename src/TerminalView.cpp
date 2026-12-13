@@ -14,7 +14,7 @@
 #include <algorithm>
 #include <cmath>
 
-void registerTerminalTypes(){registerPointerTypes();qmlRegisterType<TerminalView>("DevIslandTerminalV0350",1,0,"TerminalView");}
+void registerTerminalTypes(){registerPointerTypes();qmlRegisterType<TerminalView>("DevIslandTerminalV100",1,0,"TerminalView");}
 TerminalView::TerminalView(QQuickItem *parent):QQuickPaintedItem(parent) {
     setAcceptedMouseButtons(Qt::LeftButton|Qt::RightButton);setAcceptHoverEvents(true);setActiveFocusOnTab(true);setFlag(ItemAcceptsInputMethod,true);setClip(true);
     m_font=QFontDatabase::systemFont(QFontDatabase::FixedFont);m_font.setStyleHint(QFont::Monospace);m_font.setPixelSize(14);

@@ -16,7 +16,7 @@ function run({remove = false, own = 0, stale = false, locked = false, location =
         set() { throw Error('Existing widget was mutated'); }
     }));
     const widgets = [...originals];
-    const pluginId = full ? 'com.tigran.devisland.fullpanel.v0350' : 'com.tigran.devisland';
+    const pluginId = full ? 'com.tigran.devisland.fullpanel.v100' : 'com.tigran.devisland';
     if (preview) widgets.push({id: 98, type: 'com.tigran.devisland',
         remove() { events.push("remove:" + this.id); removals++; widgets.splice(widgets.indexOf(this), 1); }});
     if (previousFull) widgets.push({id: 99, type: 'com.tigran.devisland.fullpanel.v'+previousFullVersion,
@@ -49,7 +49,7 @@ function run({remove = false, own = 0, stale = false, locked = false, location =
     let output;
     vm.runInNewContext(code, {
         islandPanelId: 49, islandRemove: remove, islandExpected: expected, islandFullPanel: full,
-        islandFullPanelPluginId: 'com.tigran.devisland.fullpanel.v0350',
+        islandFullPanelPluginId: 'com.tigran.devisland.fullpanel.v100',
         panelById(id) { if (id !== 49) { bottomReads++; throw Error('Wrong panel accessed'); } return panel; },
         print(text) { output = JSON.parse(text); }
     });
@@ -71,7 +71,7 @@ result = run({full: true, preview: true});
 assert.equal(result.output.action, 'added');
 assert.equal(result.removals, 1);
 assert.ok(!result.widgets.some(w => w.type === 'com.tigran.devisland'));
-assert.ok(result.widgets.some(w => w.type === 'com.tigran.devisland.fullpanel.v0350'));
+assert.ok(result.widgets.some(w => w.type === 'com.tigran.devisland.fullpanel.v100'));
 result = run({full: true, remove: true, own: 1});
 assert.equal(result.removals, 1);
 result = run({full: true, previousFull: true});
@@ -98,7 +98,7 @@ for (const options of [{own:1}, {previousFull:true}, {previousFull:true, storedH
 
 result=run({full:true,previousFull:true,previousFullVersion:"0240"});
 assert.deepEqual(result.events,["add","configure","remove:99"]);
-assert.ok(result.widgets.some(w=>w.type==="com.tigran.devisland.fullpanel.v0350"));
+assert.ok(result.widgets.some(w=>w.type==="com.tigran.devisland.fullpanel.v100"));
 
 result=run({full:true,previousFull:true,previousFullVersion:"0283"});
 assert.deepEqual(result.events,["add","configure","remove:99"]);
@@ -108,11 +108,11 @@ result=run({full:true,previousFull:true,previousFullVersion:"0284"});
 assert.deepEqual(result.events,["add","configure","remove:99"]);
 assert.deepEqual(result.output.replacedWidgetIds,[99]);
 
-for (const previousFullVersion of ["0285", "0290", "0291", "0292", "0293", "0294", "0295", "0296", "0297", "0298", "0299", "02910", "0300", "0301", "0310", "0311", "0320", "0321", "0322", "0330", "0331", "0340"]) {
+for (const previousFullVersion of ["0285", "0290", "0291", "0292", "0293", "0294", "0295", "0296", "0297", "0298", "0299", "02910", "0300", "0301", "0310", "0311", "0320", "0321", "0322", "0330", "0331", "0340", "0350"]) {
     result=run({full:true,previousFull:true,previousFullVersion});
     assert.deepEqual(result.events,["add","configure","remove:99"]);
     assert.deepEqual(result.output.replacedWidgetIds,[99]);
-    assert.ok(result.widgets.some(w=>w.type==="com.tigran.devisland.fullpanel.v0350"));
+    assert.ok(result.widgets.some(w=>w.type==="com.tigran.devisland.fullpanel.v100"));
     assert.ok(!result.widgets.some(w=>w.type==="com.tigran.devisland.fullpanel.v"+previousFullVersion));
     result=run({full:true,remove:true,previousFull:true,previousFullVersion});
     assert.equal(result.removals,1);assert.equal(result.additions,0);

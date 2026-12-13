@@ -72,7 +72,7 @@ void LyricsController::fetch(){
         const auto album=m_track.value("album").toString();if(!album.isEmpty())query.addQueryItem("album_name",album);
         const double duration=m_track.value("duration").toDouble();if(duration>=1 && duration<=3600)query.addQueryItem("duration",QString::number(duration,'f',3));url.setQuery(query);
     }else url=QUrl::fromEncoded(url.toEncoded()+"/"+QUrl::toPercentEncoding(artist)+"/"+QUrl::toPercentEncoding(title));
-    QNetworkRequest request(url);request.setRawHeader("User-Agent","DevIsland/0.35.0");request.setRawHeader("Accept","application/json");
+    QNetworkRequest request(url);request.setRawHeader("User-Agent","DevIsland/1.0.0");request.setRawHeader("Accept","application/json");
     request.setAttribute(QNetworkRequest::RedirectPolicyAttribute,QNetworkRequest::SameOriginRedirectPolicy);request.setTransferTimeout(12000);
     m_lastRequest=QDateTime::currentMSecsSinceEpoch();const auto generation=++m_generation;m_busy=true;m_status="Finding lyrics · "+providerName;emit changed();
     auto *reply=m_network.get(request);m_reply=reply;reply->setReadBufferSize(limit+1);auto body=std::make_shared<QByteArray>();auto oversized=std::make_shared<bool>(false);

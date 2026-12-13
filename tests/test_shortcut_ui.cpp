@@ -1467,7 +1467,7 @@ QtObject {
     }
     void floatingCloseReturnsToPanelAndFailureKeepsWindowReachable() {
         const auto statePath=config.filePath("close-mode-fixture.json");const auto oldEnv=qgetenv("DEV_ISLAND_SESSION_FIXTURE");const auto restore=qScopeGuard([oldEnv]{qputenv("DEV_ISLAND_SESSION_FIXTURE",oldEnv);});qputenv("DEV_ISLAND_SESSION_FIXTURE",statePath.toUtf8());
-        const QJsonObject panel{{"id",49},{"type","org.kde.panel"},{"location","top"},{"screen",0},{"widgets",QJsonArray{QJsonObject{{"type","com.tigran.devisland.fullpanel.v0350"}}}}};
+        const QJsonObject panel{{"id",49},{"type","org.kde.panel"},{"location","top"},{"screen",0},{"widgets",QJsonArray{QJsonObject{{"type","com.tigran.devisland.fullpanel.v100"}}}}};
         auto writeFixture=[&](bool fail){QFile file(statePath);if(!file.open(QIODevice::WriteOnly))return false;return file.write(QJsonDocument(QJsonObject{{"panels",QJsonArray{panel}},{"failInspect",fail}}).toJson())>0;};QVERIFY(writeFixture(false));
         ModeState mode;QVERIFY(mode.select("panel",49));QVERIFY(mode.select("floating"));
         auto nativeOptions=SessionControl::defaults(Backend::defaultConfigPath(),false);nativeOptions.panelContext=true;SessionControl native(nativeOptions);native.setPanelReady(49,true);

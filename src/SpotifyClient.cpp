@@ -244,7 +244,7 @@ void SpotifyClient::acceptCallbacks() {
 void SpotifyClient::request(QByteArray method,QUrl url,QByteArray body,QByteArray contentType,QString bearer,qsizetype limit,Done done) {
     if(m_replies.size()>=8){done({0,{},"Too many Spotify requests are pending. Wait and retry.",{}});return;}
     QNetworkRequest req(url);req.setTransferTimeout(12000);req.setAttribute(QNetworkRequest::RedirectPolicyAttribute,QNetworkRequest::ManualRedirectPolicy);
-    req.setRawHeader("User-Agent","DevIsland/0.35.0");req.setRawHeader("Accept","application/json");
+    req.setRawHeader("User-Agent","DevIsland/1.0.0");req.setRawHeader("Accept","application/json");
     if(!contentType.isEmpty())req.setHeader(QNetworkRequest::ContentTypeHeader,contentType);
     if(!bearer.isEmpty())req.setRawHeader("Authorization","Bearer "+bearer.toLatin1());
     auto *reply=m_network.sendCustomRequest(req,method,body);reply->setReadBufferSize(limit+1);m_replies.append(reply);

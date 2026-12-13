@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls.Basic as QQC2
-import DevIslandFeaturesV0350 1.0
+import DevIslandFeaturesV100 1.0
 
 QQC2.Control {
     id:home;objectName:"mainMenuPage"

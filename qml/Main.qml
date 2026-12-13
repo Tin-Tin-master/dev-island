@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Window
-import DevIslandFeaturesV0350 1.0
+import DevIslandFeaturesV100 1.0
 import QtQuick.Layouts
 import QtQuick.Controls.Basic
 

@@ -1,5 +1,5 @@
 {
-  description = "Dev Island full-panel prototype for NixOS 26.05 and KDE Plasma 6.6";
+  description = "Dev Island — a floating Linux workspace and KDE Plasma 6 panel";
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/f68407657ad294471eb4b2e65d193df26edf729f";
   outputs = { self, nixpkgs }:
     let
@@ -18,12 +18,13 @@
           jarvisRuntime = import ./nix/jarvis-runtime.nix { inherit pkgs; };
           makeIsland = web: pkgs.stdenv.mkDerivation {
             pname = "dev-island";
-            version = "0.35.0";
+            version = "1.0.0";
             src = pkgs.lib.cleanSourceWith {
               src = ./.;
               filter = path: type:
                 let name = baseNameOf path;
                 in pkgs.lib.cleanSourceFilter path type
+                  && !(dirOf (toString path) == toString ./. && builtins.elem name [ "README.md" "README_HY.md" ])
                   && !(name == "build" || pkgs.lib.hasPrefix "build-" name
                     || builtins.elem name [ ".idea" ".agents" ".aws" ".codex" ] || name == "panel-report.json" || name == ".env" || name == "__pycache__" || pkgs.lib.hasSuffix ".pyc" name
                     || pkgs.lib.hasPrefix "VALIDATION" name

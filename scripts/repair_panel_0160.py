@@ -56,7 +56,7 @@ def repair(source, data_root, config_root):
     package = data_root / "plasma/plasmoids" / PLUGIN
     target = package / "contents/ui"
     if package.is_symlink() or (package / "contents").is_symlink() or target.is_symlink():
-        raise RuntimeError("The panel package is managed through a link; no files were changed. Use the full 0.35.0 installer.")
+        raise RuntimeError("The panel package is managed through a link; no files were changed. Use the full 1.0.0 installer.")
     metadata_bytes, _ = read_regular(package / "metadata.json", 65536)
     document = json.loads(metadata_bytes)
     metadata = document.get("KPlugin", {}) if isinstance(document, dict) else {}
@@ -64,7 +64,7 @@ def repair(source, data_root, config_root):
         raise RuntimeError("This repair accepts only the installed Dev Island 0.16.0 full-panel package. Nothing was changed.")
 
     if b"artworkModel" in read_regular(source / "ShortcutDrawer.qml")[0]:
-        raise RuntimeError("This UI requires the 0.35.0 native backend. Use the full installer: nix run . -- --enable-panel-mode 49. No UI files were changed.")
+        raise RuntimeError("This UI requires the 1.0.0 native backend. Use the full installer: dev-island --enable-panel-mode <your-top-panel-id>. No UI files were changed.")
 
     # Lock outside the package: a linked or missing package is never modified.
     state = config_root / "dev-island"
@@ -87,7 +87,7 @@ def repair(source, data_root, config_root):
             if before[name][0] is not None:
                 atomic_write(backup / name, before[name][0], before[name][1])
         atomic_write(backup / "repair.json", json.dumps({
-            "plugin": PLUGIN, "repair": "0.35.0", "target": str(target),
+            "plugin": PLUGIN, "repair": "1.0.0", "target": str(target),
             "before": {name: hashlib.sha256(before[name][0]).hexdigest() if before[name][0] is not None else None for name in FILES},
             "after": {name: hashlib.sha256(after[name]).hexdigest() for name in FILES},
         }, indent=2).encode(), 0o600)

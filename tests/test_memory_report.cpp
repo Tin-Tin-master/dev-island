@@ -21,7 +21,7 @@ private slots:
     void wrappedNixosPanelIncludesItsMarkedWorkerAndDescendants(){
         QTemporaryDir root;
         process(root, 10, 1, ".plasmashell-wrapped", 900, 600);
-        write(root.filePath("10/maps"), "/local/libdevislandfullpanelv0350plugin.so");
+        write(root.filePath("10/maps"), "/local/libdevislandfullpanelv100plugin.so");
         process(root, 20, 10, "python3", 500, 100, 1000, QByteArrayLiteral("DEV_ISLAND_OWNER_PID=10\0DEV_ISLAND_SERVICE=jarvis\0"));
         process(root, 21, 20, "speech", 70, 50);
         process(root, 30, 10, "unrelated", 300, 200);
@@ -45,7 +45,7 @@ private slots:
         const auto encoded=QJsonDocument(report).toJson();QVERIFY(!encoded.contains("PRIVATE_SECRET"));QVERIFY(!encoded.contains("SECRET_LOGIN_CODE"));QVERIFY(!encoded.contains("accounts.google.com"));
     }
     void plasmaIsSeparateFromIslandRendererTotals(){
-        QTemporaryDir root;process(root,100,1,"plasmashell",20000,15000);write(root.filePath("100/maps"),"/nix/store/example/libdevislandfullpanelv0350plugin.so\n");
+        QTemporaryDir root;process(root,100,1,"plasmashell",20000,15000);write(root.filePath("100/maps"),"/nix/store/example/libdevislandfullpanelv100plugin.so\n");
         process(root,101,100,"firefox",2000,1000,1000,QByteArrayLiteral("WAYLAND_DISPLAY=di-web-0123456789abcdef\0"));
         process(root,102,100,"unrelated-widget-helper",10000,9000);
         const auto report=memoryReport({root.path(),1000,999});
@@ -59,7 +59,7 @@ private slots:
         QCOMPARE(totals["rssKiB"].toInteger(),1800);QCOMPARE(totals["pssProcessCount"].toInt(),1);
     }
     void desktopAccountBrowserNeedsAnActualOwnedHost(){
-        QTemporaryDir root;process(root,100,1,"plasmashell",20000,15000);write(root.filePath("100/maps"),"/nix/store/example/libdevislandfullpanelv0350plugin.so\n");
+        QTemporaryDir root;process(root,100,1,"plasmashell",20000,15000);write(root.filePath("100/maps"),"/nix/store/example/libdevislandfullpanelv100plugin.so\n");
         process(root,200,1,"firefox",3000,1200,1000,QByteArrayLiteral("DEV_ISLAND_OWNER_PID=100\0DEV_ISLAND_SERVICE=notion-web\0"));
         process(root,201,200,"Web Content",1000,500);
         process(root,300,1,"firefox",9000,8000);
@@ -70,7 +70,7 @@ private slots:
         QCOMPARE(totals["processCount"].toInt(),2);QCOMPARE(totals["pssKiB"].toInteger(),1700);QVERIFY(report["panelIncrementalPssKiB"].isNull());
     }
     void panelTerminalIncludesItsShellButNotOtherWidgets(){
-        QTemporaryDir root;process(root,100,1,"plasmashell",20000,15000);write(root.filePath("100/maps"),"/nix/store/example/libdevislandfullpanelv0350plugin.so\n");
+        QTemporaryDir root;process(root,100,1,"plasmashell",20000,15000);write(root.filePath("100/maps"),"/nix/store/example/libdevislandfullpanelv100plugin.so\n");
         process(root,101,100,"dev-island-pty",300,150);process(root,102,101,"bash",800,400);
         process(root,103,100,"other-widget-helper",4000,3000);
         process(root,200,1,"plasmashell",10000,8000);process(root,201,200,"dev-island-pty",2000,1000);

@@ -48,7 +48,7 @@ void CoverPalette::start() {
     QNetworkRequest request(m_source);request.setTransferTimeout(6000);
     request.setAttribute(QNetworkRequest::RedirectPolicyAttribute,QNetworkRequest::NoLessSafeRedirectPolicy);
     request.setMaximumRedirectsAllowed(4);
-    request.setRawHeader("User-Agent","DevIsland/0.35.0 cover-palette");
+    request.setRawHeader("User-Agent","DevIsland/1.0.0 cover-palette");
     auto *reply=m_network.get(request);m_reply=reply;
     auto data=std::make_shared<QByteArray>();const auto generation=m_generation;
     QTimer::singleShot(8000,reply,[reply]{reply->abort();});

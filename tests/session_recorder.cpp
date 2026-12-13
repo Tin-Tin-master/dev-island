@@ -51,7 +51,7 @@ int main(int argc, char **argv) {
         const auto config = args.value(args.indexOf("--config")+1);
         const auto nonce = args.value(args.indexOf("--request-token")+1);
         QSaveFile ack(config+".show-ack.json");if(!ack.open(QIODevice::WriteOnly))return 2;
-        ack.write(QJsonDocument(QJsonObject{{"nonce",nonce},{"version","0.35.0"}}).toJson());
+        ack.write(QJsonDocument(QJsonObject{{"nonce",nonce},{"version","1.0.0"}}).toJson());
         if(!ack.commit())return 2;
     }
     return args.contains("--show") || args.contains("--reuse") || args.contains("--startup") ? 0 : 2;

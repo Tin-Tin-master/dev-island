@@ -2,7 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import QtQuick.Window
 import QtQuick.Controls.Basic as QQC2
-import DevIslandTerminalV0350 1.0
+import DevIslandTerminalV100 1.0
 
 ColumnLayout {
     id: pane

@@ -2,7 +2,7 @@ import QtQuick
 import QtQuick.Window
 import QtQuick.Layouts
 import QtQml.Models
-import DevIslandFeaturesV0350 1.0
+import DevIslandFeaturesV100 1.0
 
 // All changes are temporary bindings. The existing containment and its applets
 // stay in the same window, with the same QObject parents, IDs and configuration.

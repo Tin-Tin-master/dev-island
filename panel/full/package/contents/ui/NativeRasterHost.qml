@@ -1,5 +1,5 @@
 import QtQuick
-import DevIslandFeaturesV0350 1.0
+import DevIslandFeaturesV100 1.0
 NativeHostView {
     readonly property bool focused: activeFocus
     signal controlsFocusRequested()

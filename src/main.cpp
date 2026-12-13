@@ -73,7 +73,7 @@ int main(int argc, char **argv)
         app = std::move(gui);
     }
     QCoreApplication::setApplicationName("dev-island");
-    QCoreApplication::setApplicationVersion("0.35.0");
+    QCoreApplication::setApplicationVersion("1.0.0");
     QCommandLineParser parser;
     parser.setApplicationDescription("Dev Island floating launcher and experimental full-panel island");
     parser.addHelpOption(); parser.addVersionOption();
