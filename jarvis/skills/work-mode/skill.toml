@@ -1,0 +1,17 @@
+[skill]
+name = "work-mode"
+version = "1.0.0"
+description = "Open the Notion workspace in Dev Island."
+
+[[skill.steps]]
+tool_name = "open_section"
+arguments_template = '{"target": "notion"}'
+output_key = "workspace"
+
+[dev_island]
+label = "Рабочий режим"
+phrases = [
+    "Включи рабочий режим", "Запусти рабочий режим", "Рабочий режим",
+    "Включи work mode",
+    "Start work mode", "Switch to work mode", "Work mode",
+]

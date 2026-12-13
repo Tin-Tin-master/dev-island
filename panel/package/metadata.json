@@ -1,0 +1,14 @@
+{
+  "KPackageStructure": "Plasma/Applet",
+  "KPlugin": {
+    "Id": "com.tigran.devisland",
+    "Name": "Dev Island",
+    "Description": "Native panel companion for Dev Island shortcuts (experimental)",
+    "Icon": "applications-development",
+    "Version": "0.2.0",
+    "Category": "Application Launchers",
+    "License": "MIT",
+    "Authors": [{"Name": "Dev Island contributors"}]
+  },
+  "X-Plasma-API-Minimum-Version": "6.0"
+}

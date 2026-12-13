@@ -1,0 +1,28 @@
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+const assert = require('node:assert/strict');
+const context = {};
+vm.createContext(context);
+vm.runInContext(fs.readFileSync(path.join(__dirname,
+    '../panel/full/package/contents/ui/PanelDiscovery.js'), 'utf8'), context);
+const find = context.findNativeRow;
+const containment = {pluginName: 'org.kde.panel'};
+const row = {plasmoid: containment, itemFor() { return null; }, parent: null};
+assert.equal(row.reorderApplets, undefined);
+assert.equal(find({parent: {parent: {parent: row}}}, containment), row);
+assert.equal(find({parent: row}, {pluginName: 'org.kde.panel'}), null);
+assert.equal(find({parent: row}, {pluginName: 'org.kde.desktopcontainment'}), null);
+assert.equal(find(null, containment), null);
+const pending = {parent: null};
+assert.equal(find(pending, containment), null);
+pending.parent = row;
+assert.equal(find(pending, containment), row);
+const cyclic = {}; cyclic.parent = cyclic;
+assert.equal(find(cyclic, containment), null);
+const popup = context.isExpandedPopup;
+assert.equal(popup({expanded: true}), false);
+assert.equal(popup({expanded: true, compactRepresentationItem: {visible: false}}), false);
+assert.equal(popup({expanded: true, compactRepresentationItem: {visible: true}}), true);
+assert.equal(popup({expanded: false, compactRepresentationItem: {visible: true}}), false);
+console.log('Native discovery uses containment identity and the public itemFor API.');

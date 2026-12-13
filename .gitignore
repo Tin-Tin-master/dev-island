@@ -1,0 +1,5 @@
+/build*/
+/result
+/.cache/
+/panel-report.json
+/.idea/

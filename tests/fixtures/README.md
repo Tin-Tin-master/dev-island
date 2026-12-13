@@ -1,0 +1,1 @@
+silence.mp3 is 0.2 seconds of generated silence, created for the local audio decoder test with FFmpeg/libmp3lame. It contains no recording or third-party music. No FFmpeg command is required while building or testing.

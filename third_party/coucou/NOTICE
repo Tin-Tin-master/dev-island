@@ -1,0 +1,27 @@
+Coucou source: https://github.com/Louis-CFM/coucou
+Reviewed revision: 202082ee0204bbc4fb78d8178cea3f0c6fcc34e4
+Copyright (c) 2026 Louis Raillé. MIT License (included).
+
+DrawerState.qml adapts the generic cancelable hover state-machine design from
+windows/src/island/fsm.ts. The optional Floating visual transition uses the
+closing cubic-bezier control points from windows/src/core/anim.ts. This is a
+Qt/QML adaptation, not the Tauri window or Canvas/character renderer.
+No Coucou/Mochi artwork, character animations, sounds, icons or brand assets
+are included. Presentation ownership and native panel widgets remain managed
+by Dev Island's existing ModeState/SessionControl/PanelHost implementation.
+
+0.27.0 uses the reviewed native-chat/provider separation and event-driven media
+approach as architectural inspiration. AssistantChat is a new Qt/C++ implementation
+of the official Codex app-server, Claude stream-json and OpenRouter HTTPS protocols;
+Coucou CLI configuration-isolation flags are not copied. No upstream character
+assets or provider authentication data are bundled.
+
+0.27.0 includes the unmodified generic windows/src/core/anim.ts and a C++
+adaptation in src/CoucouAnimation.h. CoucouMotion.cpp supplies a Qt GUI-thread
+animation-phase adapter. Ease, Spring, Tracked, substeps and retargeting follow
+the upstream implementation. Exact endpoint snap, normalized progress, bounded
+native envelopes and stall/parameter guards are Qt-specific adaptations.
+The neutral palette/card/tab style and .4/.8 + 160ms view profile were adapted
+from windows/src/style.css and IslandRootView.swift at the same pinned revision.
+No Mochi/character/greeting/upload renderer, image, sound or brand asset is
+included. UI glyphs are text symbols, not copied upstream image assets.

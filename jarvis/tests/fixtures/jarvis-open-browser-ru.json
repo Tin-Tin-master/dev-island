@@ -1,0 +1,27 @@
+{
+  "description": "Synthetic speech generated for the decoder endpoint-order regression, not a recording of a person.",
+  "text": "Джарвис, открой браузер.",
+  "format": {
+    "encoding": "PCM signed 16-bit little-endian",
+    "sample_rate": 16000,
+    "channels": 1
+  },
+  "bytes": 55728,
+  "sha256": "34207a969abdab592c86acc4445dd771ff1c99e290cf4853e07023f7e700ce30",
+  "generator": {
+    "engine": "Piper 1.4.2",
+    "voice": "ru_RU-denis-medium",
+    "voice_revision": "0d907f158acc877ddeebcbf827659ee13bea8bcd",
+    "voice_model_sha256_sri": "sha256-Ffq1bhGgl4WO4RVUXQ9pf8KjFsQaKRpTYjSfuHBBGwo=",
+    "voice_config_sha256_sri": "sha256-gxyGDawLUHPqqBYQoKY47CPZCmz45fhxtEhcLOw3Z8g=",
+    "voice_license": "CC0",
+    "native_output_sample_rate": 22050,
+    "noise_scale": "Piper default",
+    "noise_w_scale": "Piper default",
+    "resampler": "ffmpeg 8.1.3, mono signed 16-bit little-endian at 16000 Hz",
+    "length_scale": 1.0
+  },
+  "test": "The test appends 3 seconds of zero PCM and streams this fixture through a fake recorder into the production microphone adapter and the actual configured Russian Vosk model. It opens no microphone and contacts no online service. The separate wake grammar endpoints before the full decoder for this fixture.",
+  "expected_full_decoder": "джарвис открой браузер",
+  "expected_grammar_decoder": "джарвис"
+}

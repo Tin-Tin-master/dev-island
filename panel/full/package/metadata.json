@@ -1,0 +1,14 @@
+{
+  "KPackageStructure": "Plasma/Applet",
+  "KPlugin": {
+    "Id": "com.tigran.devisland.fullpanel.v0350",
+    "Name": "Dev Island — Full Panel 0.35.0",
+    "Description": "An expanding island around the existing native top panel (experimental)",
+    "Icon": "applications-development",
+    "Version": "0.35.0",
+    "Category": "Application Launchers",
+    "License": "MIT",
+    "Authors": [{"Name": "Dev Island contributors"}]
+  },
+  "X-Plasma-API-Minimum-Version": "6.0"
+}

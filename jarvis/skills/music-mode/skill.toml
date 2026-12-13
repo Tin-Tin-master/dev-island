@@ -1,0 +1,22 @@
+[skill]
+name = "music-mode"
+version = "1.0.0"
+description = "Open Music and request playback on the selected player."
+
+[[skill.steps]]
+tool_name = "open_section"
+arguments_template = '{"target": "music"}'
+output_key = "music_page"
+
+[[skill.steps]]
+tool_name = "media_control"
+arguments_template = '{"target": "play"}'
+output_key = "playback"
+
+[dev_island]
+label = "Музыкальный режим"
+phrases = [
+    "Музыкальный режим", "Включи музыкальный режим", "Запусти музыкальный режим",
+    "Включи режим музыки", "Включи music mode",
+    "Start music mode", "Switch to music mode", "Music mode",
+]

@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+set -eu
+cd "$(dirname "$0")/.."
+exec ./result/share/dev-island/runtime/python/bin/python3 -B ./jarvis/account_service.py --connect "${1:?Choose telegram or notion}"

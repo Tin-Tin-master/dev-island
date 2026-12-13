@@ -1,0 +1,8 @@
+Historical validation supplied with the original archive. Current integration results are recorded in Dev Island's current validation report and README-ISLAND.md.
+
+Offline validation: 12 tests passed.
+Real aiogram Dispatcher routing tested with a recording HTTP session (no network calls).
+Fake Codex process exercised first turn, resume, restart, timeout, cancellation, child process cleanup, failure and large output.
+All Python files parsed. Full bot imported with a placeholder Telegram token in a temporary directory.
+CLI initial/resume argument forms checked with installed codex --help.
+No real Codex model inference or Telegram polling was run.

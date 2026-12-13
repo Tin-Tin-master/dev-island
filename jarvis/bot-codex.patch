@@ -1,0 +1,79 @@
+--- original/bot.py
++++ updated/bot.py
+@@ -5,6 +5,10 @@
+ import psutil
+ import aiohttp
+ import logging
++from pathlib import Path
++
++from codex_bridge import CodexBridge
++from codex_handlers import register_codex_handlers
+ from dotenv import load_dotenv
+ from aiogram import Bot, Dispatcher, types, F
+ from aiogram.filters import CommandStart, Command
+@@ -13,7 +17,8 @@
+ import memory  # SQLite memory module
+ 
+ # Ճշգրիտ բեռնում ենք .env ֆայլը
+-load_dotenv(dotenv_path="/home/tigran/JarvisYnger/.env")
++BASE_DIR = Path(__file__).resolve().parent
++load_dotenv(dotenv_path=BASE_DIR / ".env")
+ 
+ # --- LOGGING SETUP ---
+ logging.basicConfig(
+@@ -37,11 +42,20 @@
+     "deepseek/deepseek-chat"
+ ]
+ 
+-DOWNLOAD_DIR = "/home/tigran/JarvisYnger/downloads"
++DOWNLOAD_DIR = str(BASE_DIR / "downloads")
+ os.makedirs(DOWNLOAD_DIR, exist_ok=True)
+ 
+ bot = Bot(token=BOT_TOKEN)
+ dp = Dispatcher()
++
++codex_bridge = CodexBridge(
++    state_path=BASE_DIR / "codex_state.sqlite3",
++    command=os.getenv("CODEX_COMMAND", "codex"),
++    project=os.getenv("CODEX_PROJECT_DIR", ""),
++    timeout=os.getenv("CODEX_TIMEOUT", "900"),
++    model=os.getenv("CODEX_MODEL", ""),
++    sandbox=os.getenv("CODEX_SANDBOX", "workspace-write"),
++)
+ 
+ active_sessions = {}
+ SESSION_TIMEOUT = 30 * 60  
+@@ -492,6 +506,9 @@
+     await bot.download_file(tg_file.file_path, destination=file_path)
+     await message.answer(f"🖼️ Նկարը պահպանվեց:\n📁 `{file_path}`", parse_mode="Markdown")
+ 
++# Register before the legacy text/keyword handler.
++register_codex_handlers(dp, bot, ALLOWED_USER_ID, codex_bridge)
++
+ @dp.message(F.text)
+ async def message_handler(message: types.Message):
+     if not is_owner(message):
+@@ -546,6 +563,11 @@
+ 
+ async def set_main_menu(bot: Bot):
+     main_menu_commands = [
++        BotCommand(command="codex", description="🛠 Codex առաջադրանք կամ օգնություն"),
++        BotCommand(command="project", description="📂 Ընտրել Codex-ի նախագիծը"),
++        BotCommand(command="ai", description="🧠 AI ռեժիմ՝ codex կամ auto"),
++        BotCommand(command="codex_reset", description="🧹 Նոր Codex զրույց"),
++        BotCommand(command="codex_cancel", description="⏹ Դադարեցնել Codex-ը"),
+         BotCommand(command="menu", description="🛠 Բացել ինտերակտիվ inline մենյուն"),
+         BotCommand(command="exec", description="⚡ Կատարել Bash հրաման"),
+         BotCommand(command="fact", description="💾 Հիշել փաստ"),
+@@ -567,7 +589,10 @@
+ async def main():
+     await set_main_menu(bot)
+     logger.info("Jarvis Clean Engine Ready...")
+-    await dp.start_polling(bot)
++    try:
++        await dp.start_polling(bot)
++    finally:
++        await codex_bridge.cancel()
+ 
+ if __name__ == "__main__":
+     asyncio.run(main())

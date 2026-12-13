@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Dev Island
+Comment=Floating workspace shortcuts
+Exec=dev-island --show
+Icon=applications-development
+Terminal=false
+Categories=Utility;Development;
