@@ -1,7 +1,7 @@
-<h1 align="center"><img src="preview/dev-island-banner.svg" width="100%" alt="Dev Island — KDE Plasma 6 և NixOS"></h1>
+<h1 align="center"><img src="preview/dev-island-banner.svg" width="100%" alt="Dev Island — Linux և KDE Plasma 6"></h1>
 
-<p align="center"><strong>Երաժշտությունդ, հավելվածներդ ու տերմինալդ՝ Plasma-ի պանելում։</strong><br>
-Սեղմիր փոքրիկ Island-ը՝ աշխատանքային տարածքդ բացելու համար։</p>
+<p align="center"><strong>Երաժշտությունդ, հավելվածներդ ու տերմինալդ՝ մեկ տեղում։</strong><br>
+Բացիր Island-ը Linux-ի աշխատասեղանին կամ պահիր այն KDE Plasma-ի պանելում։</p>
 
 <p align="center">
   <a href="#install">Տեղադրում</a> &nbsp;·&nbsp;
@@ -14,7 +14,21 @@
 
 ## Տեղադրում մեկ հրամանով
 
-**NixOS · KDE Plasma 6 · ինտերնետ կապ**
+### Ubuntu, Fedora և այլ Linux համակարգեր · Floating պատուհան
+
+[Ներբեռնիր Linux-ի տեղադրիչը](https://github.com/Tin-Tin-master/dev-island/releases/download/v0.35.0/install-linux.sh) և գործարկիր այն որպես սովորական օգտատեր։ Կամ ներբեռնի՛ր և գործարկի՛ր մեկ հրամանով՝
+
+```bash
+curl -fL 'https://github.com/Tin-Tin-master/dev-island/releases/download/v0.35.0/install-linux.sh' -o install-linux.sh && bash install-linux.sh
+```
+
+Հավելվածների ցանկում ընտրիր **Dev Island (Floating)**։ Այն բացվում է սովորական պատուհանով։ Այս ռեժիմի համար KDE պետք չէ։
+
+- **Պահանջներ․** գրաֆիկական Linux աշխատասեղան, ինտերնետ և ազատ տարածք ծրագրի ու կախվածությունների համար։ x86_64-ի տեղադրված փաթեթը կախվածություններով մոտ 4.1 ԳիԲ է։ Կառուցման ժամանակ կարող է ավելի շատ տեղ պահանջվել։
+- **Եթե Nix չկա**, տեղադրիչը systemd համակարգում առաջարկում է տեղադրել Nix փաթեթների կառավարիչը։ Այդ քայլը կարող է ադմինիստրատորի գաղտնաբառ պահանջել։ Եթե Nix-ն արդեն կա, օգտագործվում է եղածը։ [Nix-ի պաշտոնական տեղադրիչ](https://github.com/NixOS/nix-installer)
+- **Համատեղելիություն․** Ubuntu 22.04 և Fedora 44 x86_64 մեկուսացված միջավայրերում ստուգվել են տեղադրումն ու Floating պատուհանի բացվելը վիրտուալ X11 էկրանին՝ պատրաստ Nix ծառայությամբ։ ARM64-ը, Wayland-ը և ձայնային գործառույթներն այս միջավայրերում չեն փորձարկվել։
+
+### NixOS և KDE Plasma 6 · Panel կամ Floating
 
 Բացիր **Konsole**-ը և գործարկիր՝
 
@@ -64,4 +78,4 @@ nix --extra-experimental-features 'nix-command flakes' profile install --option 
 
 ---
 
-[MIT լիցենզիա](LICENSE) · [Երրորդ կողմերի բաղադրիչներ և լիցենզիաներ](third_party/) · [Հայերեն տեղադրման ուղեցույց](https://github.com/Tin-Tin-master/dev-island/releases/download/v0.35.0/Dev-Island-0.35.0-Install-HY.txt)
+[MIT լիցենզիա](LICENSE) · [Երրորդ կողմերի բաղադրիչներ և լիցենզիաներ](third_party/) · [NixOS-ի հայերեն ուղեցույց](https://github.com/Tin-Tin-master/dev-island/releases/download/v0.35.0/Dev-Island-0.35.0-Install-HY.txt)
