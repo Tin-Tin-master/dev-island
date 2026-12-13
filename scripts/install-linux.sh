@@ -5,8 +5,10 @@ set -euo pipefail
 fail() { printf '%s\n' "$*" >&2; exit 1; }
 
 [[ $(uname -s) == Linux ]] || fail "Dev Island needs Linux."
-case $(uname -m) in
-    x86_64|aarch64) ;;
+arch=$(uname -m)
+case $arch in
+    x86_64) nix_installer_sha=650457665d09a3d06574656a10b870505ebd157faff00c62829927043414f88d ;;
+    aarch64) nix_installer_sha=ef11bf8a12d3d62b7cb89a2f2f667b7ec9a44cd5f8c0ceb859b824207338a059 ;;
     *) fail "This release is packaged for x86_64 and aarch64 Linux." ;;
 esac
 [[ $EUID != 0 ]] || fail "Run this installer as your desktop user, without sudo."
@@ -33,9 +35,13 @@ if ! nix_bin=$(find_nix); then
     [[ -d /run/systemd/system ]] || fail "Install Nix for your distribution first, then run this script again. Automatic Nix setup needs a systemd system."
     command -v curl >/dev/null || fail "Install curl and run this script again."
     echo "Installing the Nix package manager. Its installer will show the system changes and may ask for sudo."
-    curl --fail --show-error --location --proto '=https' \
-        https://channels.nixos.org/nix-latest/nix-installer -o "$work/nix-installer"
-    sh "$work/nix-installer" install
+    curl --fail --show-error --location --retry 3 --proto '=https' \
+        "https://releases.nixos.org/nix/nix-2.36.0/nix-installer-${arch}-linux" -o "$work/nix-installer"
+    # Published by the corresponding upstream Nix 2.36.0 bootstrap script.
+    (cd "$work" && printf '%s  nix-installer\n' "$nix_installer_sha" | sha256sum --check --status) \
+        || fail "Could not verify the official Nix installer download."
+    chmod 700 "$work/nix-installer"
+    "$work/nix-installer" install
     nix_bin=$(find_nix) || fail "Open a new terminal and run this script again to use the new Nix installation."
 fi
 
