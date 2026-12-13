@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 220" width="1080" height="220" role="img" aria-labelledby="title desc">
+  <title id="title">Dev Island</title>
+  <desc id="desc">Gold lettering and a floating waveform on a charcoal background. A workspace for KDE Plasma 6 on NixOS.</desc>
+  <defs>
+    <linearGradient id="field" x2="1" y2="0" gradientUnits="objectBoundingBox">
+      <stop stop-color="#101417"/><stop offset=".55" stop-color="#191b1c"/><stop offset="1" stop-color="#353127"/>
+    </linearGradient>
+    <linearGradient id="metal" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#444139"/><stop offset="1" stop-color="#181a1b"/>
+    </linearGradient>
+    <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1" fill="#ebcd76" opacity=".19"/>
+    </pattern>
+    <clipPath id="frame"><rect width="1080" height="220" rx="22"/></clipPath>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="1080" height="220" fill="url(#field)"/>
+    <rect x="657" width="423" height="220" fill="url(#grid)"/>
+    <g fill="none" stroke="#e3bc53" opacity=".22" transform="rotate(-13 865 111)">
+      <ellipse cx="865" cy="111" rx="228" ry="82"/>
+      <ellipse cx="865" cy="111" rx="271" ry="103"/>
+      <ellipse cx="865" cy="111" rx="315" ry="125"/>
+    </g>
+    <g font-family="DejaVu Sans, sans-serif">
+      <rect x="51" y="50" width="28" height="4" rx="2" fill="#ebc94f"/>
+      <text x="91" y="57" fill="#e8cd78" font-size="14" font-weight="bold" letter-spacing="3">KDE PLASMA 6</text>
+      <text x="46" y="148" fill="#fff7df" font-size="84" font-weight="bold" letter-spacing="-4">Dev Island</text>
+      <text x="53" y="183" fill="#c6c6bd" font-size="16" letter-spacing="1">NixOS  /  Qt 6  /  QML</text>
+    </g>
+    <g transform="rotate(-10 855 112)">
+      <rect x="726" y="87" width="262" height="78" rx="39" fill="#0c0e10" stroke="#514b36"/>
+      <rect x="726" y="80" width="262" height="78" rx="39" fill="#171819" stroke="#756848"/>
+      <rect x="726" y="72" width="262" height="78" rx="39" fill="url(#metal)" stroke="#c7aa5a" stroke-width="2"/>
+      <g fill="#f1ce54">
+        <circle cx="766" cy="111" r="5"/>
+        <rect x="817" y="105" width="6" height="12" rx="3"/>
+        <rect x="830" y="97" width="6" height="28" rx="3"/>
+        <rect x="843" y="91" width="6" height="40" rx="3"/>
+        <rect x="856" y="99" width="6" height="24" rx="3"/>
+        <rect x="869" y="94" width="6" height="34" rx="3"/>
+        <rect x="882" y="103" width="6" height="16" rx="3"/>
+      </g>
+      <path d="m936 108 6 6 6-6" fill="none" stroke="#d9d6c9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+</svg>

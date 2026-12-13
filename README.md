@@ -1,41 +1,67 @@
-# Dev Island
+<h1 align="center"><img src="preview/dev-island-banner.svg" width="100%" alt="Dev Island — KDE Plasma 6 և NixOS"></h1>
 
-**Աշխատանքային տարածք KDE Plasma-ի պանելում** · `0.35.0` · `NixOS` · `Qt 6 / QML`
+<p align="center"><strong>Երաժշտությունդ, հավելվածներդ ու տերմինալդ՝ Plasma-ի պանելում։</strong><br>
+Սեղմիր փոքրիկ Island-ը՝ աշխատանքային տարածքդ բացելու համար։</p>
 
-Dev Island-ը փոքր նշան է Plasma-ի պանելում։ Բացիր այն՝ երաժշտությունը կառավարելու, տերմինալով աշխատելու կամ հավելվածներիդ միջև անցնելու համար։ Եթե նախընտրում ես առանձին պատուհան, ընտրիր **Floating** ռեժիմը։
+<p align="center">
+  <a href="#install">Տեղադրում</a> &nbsp;·&nbsp;
+  <a href="#tour">Շրջայց</a> &nbsp;·&nbsp;
+  <a href="#appearance">Տեսքեր</a> &nbsp;·&nbsp;
+  <a href="https://github.com/Tin-Tin-master/dev-island/releases/tag/v0.35.0">Թողարկում 0.35.0 ↗</a>
+</p>
 
-![Dev Island-ի գլխավոր էջը՝ հավելվածներով, դյուրանցումներով և համակարգի ցուցիչներով](preview/main-menu.png)
-
-*Գլխավոր էջը փորձնական տվյալներով։ Հավելվածներն ու դյուրանցումները ընտրում ես ինքդ։*
+<a id="install"></a>
 
 ## Տեղադրում մեկ հրամանով
 
-Պետք է **NixOS**, **KDE Plasma 6** և ինտերնետ կապ։ [Ներբեռնիր 0.35.0-ի տեղադրման արխիվը](https://github.com/Tin-Tin-master/dev-island/releases/download/v0.35.0/dev-island-0.35.0-install.tar.gz), պահիր `~/Downloads` պանակում և թող փակ։ Բացիր **Konsole**-ը և գործարկիր՝
+**NixOS · KDE Plasma 6 · ինտերնետ կապ**
+
+Բացիր **Konsole**-ը և գործարկիր՝
 
 ```bash
-nix --extra-experimental-features 'nix-command flakes' profile install --option cores 4 "tarball+file://$HOME/Downloads/dev-island-0.35.0-install.tar.gz#default"
+nix --extra-experimental-features 'nix-command flakes' profile install --option cores 4 \
+  'https://github.com/Tin-Tin-master/dev-island/releases/download/v0.35.0/dev-island-0.35.0-install.tar.gz#default'
 ```
 
-Տեղադրումն ավարտվելուց հետո հավելվածների ցանկում ընտրիր **Dev Island** կամ գործարկիր `dev-island --show`։
-
-## Ի՞նչ կա ներսում
-
-| Բաժին | Ինչ կարող ես անել |
-| --- | --- |
-| **Main** | Բացել օրացույցը, օգտվել փոխանակման բուֆերից կամ անցնել սիրած դյուրանցումներին։ |
-| **Apps** | Մի տեղում բացել Telegram-ը, Notion-ը կամ սեփական հավելված ավելացնել **+ → Add installed application…** կոճակով։ |
-| **Music և Terminal** | Կառավարել նվագարկումը կամ հրաման գործարկել անմիջապես Island-ից։ |
-| **Jarvis** | Գրել կամ խոսել օգնականի հետ։ Խոսքի ճանաչումն ու ընթերցումը կարող են աշխատել տեղում։ Hermes-ով զրույցի համար միացրու քո հաշիվը։ |
+Հավելվածների ցանկից բացիր **Dev Island** կամ մուտքագրիր `dev-island --show`։
 
 <details>
-<summary><strong>Տեսնել դյուրանցումների երկու տեսքը</strong></summary>
+<summary>Տեղադրում արդեն ներբեռնած արխիվից</summary>
 
-| Հավասար սյունակներ | Coucou տեսք |
-| --- | --- |
-| ![Դյուրանցումները երեք հավասար սյունակով](preview/equal-shortcuts.png) | ![Դյուրանցումների քարտերը Coucou տեսքով](preview/coucou.png) |
+Պահիր [տեղադրման ֆայլը](https://github.com/Tin-Tin-master/dev-island/releases/download/v0.35.0/dev-island-0.35.0-install.tar.gz) `~/Downloads` պանակում և գործարկիր՝
+
+```bash
+nix --extra-experimental-features 'nix-command flakes' profile install --option cores 4 \
+  "tarball+file://$HOME/Downloads/dev-island-0.35.0-install.tar.gz#default"
+```
 
 </details>
 
-## Լիցենզիա
+<a id="tour"></a>
 
-Dev Island-ի սկզբնաղբյուրը տարածվում է [MIT լիցենզիայով](LICENSE)։ Ներառված երրորդ կողմերի բաղադրիչների լիցենզիաները պահվում են [third_party](third_party/) պանակում։
+## Շրջայց Island-ում
+
+[![Dev Island-ի Main էջը՝ ձախում համակարգի ցուցիչները, աջում հավելվածներն ու դյուրանցումները](preview/main-menu.png)](preview/main-menu.png)
+
+*Main էջը փորձնական տվյալներով։ Սեղմիր նկարը՝ մեծացնելու համար։*
+
+| Ուզում ես… | Բացիր |
+| :--- | :--- |
+| Նայել օրացույցը, օգտվել փոխանակման բուֆերից կամ գտնել հաճախ օգտագործվող դյուրանցումը | **Main** |
+| Telegram-ն ու Notion-ը պահել կողք կողքի կամ ավելացնել քո հավելվածը | **+ → Add installed application…** |
+| Կառավարել նվագարկումը կամ հրաման գործարկել Island-ից | **Music** կամ **Terminal** |
+| Ձայնով խնդրել «Открывай Telegram» կամ զրուցել քո հաշվին միացված Hermes-ի հետ | **Jarvis**․ խոսքի ճանաչումն ու ձայնային ընթերցումը կարող են աշխատել տեղում։ |
+
+<a id="appearance"></a>
+
+## Պանելում կամ առանձին պատուհանով
+
+**Panel** ռեժիմում Island-ը բացվում է հենց Plasma-ի պանելում։ **Floating** ռեժիմն ընտրիր, երբ ուզում ես այն պահել առանձին պատուհանում։
+
+| Դյուրանցումներ՝ երեք սյունակով | Coucou՝ երկու սյունակով քարտեր |
+| :---: | :---: |
+| [![Դյուրանցումների երեք հավասար սյունակ](preview/equal-shortcuts.png)](preview/equal-shortcuts.png) | [![Դյուրանցումների քարտերը Coucou տեսքով](preview/coucou.png)](preview/coucou.png) |
+
+---
+
+[MIT լիցենզիա](LICENSE) · [Երրորդ կողմերի բաղադրիչներ և լիցենզիաներ](third_party/) · [Հայերեն տեղադրման ուղեցույց](https://github.com/Tin-Tin-master/dev-island/releases/download/v0.35.0/Dev-Island-0.35.0-Install-HY.txt)
